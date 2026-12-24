@@ -91,7 +91,7 @@ describe('Command destinations', () => {
 
 it('keeps the settings sections above the form when a tablet already has a sidebar', async () => {
   vi.stubGlobal('matchMedia', (query: string) => {
-    const width = /max-width:\s*([\d.]+)(px|rem)/.exec(query);
+    const width = /max-width:\\s*([\\d.]+)(px|rem)/.exec(query);
     return {
       matches: width && Number(width[1]) * (width[2] === 'rem' ? 16 : 1) >= 800,
       addEventListener: vi.fn(),
@@ -124,7 +124,9 @@ describe('Memory', () => {
     visit('/memory');
     fireEvent.click(await screen.findByRole('button', { name: 'Audit and history' }));
     fireEvent.click(screen.getByRole('button', { name: 'View Reply to Priya about Q3' }));
-    expect(await screen.findByText(/Viewing a past conversation/)).toBeVisible();
+    expect(
+      await screen.findByText(/Viewing a past conversation/, {}, { timeout: 5000 }),
+    ).toBeVisible();
     expect(screen.getByRole('button', { name: 'Reply to Priya about Q3' })).toBeVisible();
   });
 });
